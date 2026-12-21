@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Battle City — Load Test Radar</title>
+<style>
+  :root { --bg:#0d0f14; --panel:#161a22; --line:#232a36; --accent:#f5b721; --dim:#8b93a3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:#e7eaf0; font-family:Segoe UI, Roboto, sans-serif; }
+  header {
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+    padding:10px 16px; background:var(--panel); border-bottom:1px solid var(--line);
+    position:sticky; top:0; z-index:5;
+  }
+  header h1 { font-size:16px; margin:0; color:var(--accent); letter-spacing:.5px; }
+  .stat { font-size:13px; color:var(--dim); }
+  .stat b { color:#e7eaf0; font-variant-numeric: tabular-nums; }
+  .pill { padding:3px 10px; border-radius:20px; border:1px solid var(--line); font-size:12px; }
+  .pill.on { background:var(--accent); color:#1a1500; border-color:var(--accent); font-weight:600; }
+  .hint { font-size:12px; color:var(--dim); }
+  #grid { padding:12px; }
+  canvas { display:block; width:100%; background:#0a0c10; border-radius:8px; }
+  kbd { background:#0a0c10; border:1px solid var(--line); border-radius:4px; padding:1px 6px; font-size:11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>BATTLE CITY · LOAD RADAR</h1>
+  <span class="stat">Botlar bagli: <b id="m-conn">0</b>/<b id="m-bots">0</b></span>
+  <span class="stat">Katilan: <b id="m-join">0</b></span>
+  <span class="stat">Aktif oda: <b id="m-rooms">0</b></span>
+  <span class="stat">state/sn: <b id="m-msgs">0</b></span>
+  <span class="stat">Gelen: <b id="m-kb">0</b> KB/sn</span>
+  <span class="stat">Ort. ping: <b id="m-ping">0</b> ms</span>
+  <span id="mode-pill" class="pill">MOD: random</span>
+  <span class="hint">mirror modda TUM botlar seni takip eder &middot; Hareket: <kbd>W A S D</kbd> / oklar &middot; Ates: <kbd>Space</kbd> &middot; Mod: <kbd>M</kbd></span>
+</header>
+<div id="grid"><canvas id="cv"></canvas></div>
+
+<script>
+const WORLD = 640;
+let world = 640;
+const maps = {};          // roomId -> {tile,width,height,tiles}
+let rooms = [];           // latest dynamic snapshot
+let metrics = {};
+let mode = 'random';
+
+const COLORS = { green:'#4fd66b', yellow:'#f5d020', red:'#ef5a5a', blue:'#5aa0ff' };
+
+// ---------- WebSocket to the swarm ----------
+function connect() {
+  const ws = new WebSocket(`ws://${location.host}/live`);
+  ws.onmessage = (ev) => {
+    const m = JSON.parse(ev.data);
+    if (m.type === 'maps') {
+      world = m.world || 640;
+      Object.assign(maps, m.maps);
+    } else if (m.type === 'world') {
+      rooms = m.rooms;
+      metrics = m.metrics;
+      mode = m.mode;
+      updateHud();
+    }
+  };
+  ws.onclose = () => setTimeout(connect, 1000);
+  window._ws = ws;
+}
+connect();
+
+function send(obj) {
+  const ws = window._ws;
+  if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(obj));
+}
+
+// ---------- Keyboard: drive the master input (mirror mode) ----------
+const keys = new Set();
+const DIRKEYS = { w:0, arrowup:0, d:1, arrowright:1, s:2, arrowdown:2, a:3, arrowleft:3 };
+function curDir() {
+  for (const k of keys) if (k in DIRKEYS) return DIRKEYS[k];
+  return -1;
+}
+function pushInput() { send({ cmd:'input', dir: curDir(), fire: keys.has(' ') }); }
+
+window.addEventListener('keydown', (e) => {
+  const k = e.key.toLowerCase();
+  if (k === 'm') { mode = mode === 'mirror' ? 'random' : 'mirror'; send({ cmd:'mode', mode }); return; }
+  if (k in DIRKEYS || k === ' ') { e.preventDefault(); keys.add(k); pushInput(); }
+});
+window.addEventListener('keyup', (e) => {
+  const k = e.key.toLowerCase();
+  if (k in DIRKEYS || k === ' ') { e.preventDefault(); keys.delete(k); pushInput(); }
+});
+
+function updateHud() {
+  const set = (id, v) => (document.getElementById(id).textContent = v);
+  set('m-conn', metrics.connected ?? 0);
+  set('m-bots', metrics.bots ?? 0);
+  set('m-join', metrics.joined ?? 0);
+  set('m-rooms', metrics.playingRooms ?? 0);
+  set('m-msgs', metrics.stateMsgsPerSec ?? 0);
+  set('m-kb', metrics.kbPerSec ?? 0);
+  set('m-ping', metrics.avgPing ?? 0);
+  const pill = document.getElementById('mode-pill');
+  pill.textContent = 'MOD: ' + mode;
+  pill.className = 'pill' + (mode === 'mirror' ? ' on' : '');
+}
+
+// ---------- Rendering ----------
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+
+function parseTiles(map) {
+  if (!map || !map.tiles) return null;
+  return map.tiles.split('\n');
+}
+
+// Stable unique color per room so each facing pair is easy to tell apart.
+function roomColor(id) {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 360;
+  return `hsl(${h}, 70%, 60%)`;
+}
+function shortName(n) {
+  return (n || '?').replace('loadbot_', '#');
+}
+
+function draw() {
+  const list = rooms.slice().sort((a, b) => (a.id < b.id ? -1 : 1));
+  const n = Math.max(list.length, 1);
+  const cols = Math.ceil(Math.sqrt(n));
+  const rowsN = Math.ceil(n / cols);
+
+  const fullW = document.getElementById('grid').clientWidth - 24;
+  const gap = 8;
+  const cell = Math.floor((fullW - gap * (cols - 1)) / cols);
+  const cvW = fullW;
+  const cvH = rowsN * cell + (rowsN - 1) * gap;
+  if (cv.width !== cvW || cv.height !== cvH) { cv.width = cvW; cv.height = cvH; }
+
+  ctx.clearRect(0, 0, cv.width, cv.height);
+
+  list.forEach((room, i) => {
+    const cx = (i % cols) * (cell + gap);
+    const cy = Math.floor(i / cols) * (cell + gap);
+    drawRoom(room, cx, cy, cell);
+  });
+
+  requestAnimationFrame(draw);
+}
+
+function drawRoom(room, ox, oy, size) {
+  const s = size / world; // world px -> cell px
+  const rc = roomColor(room.id);
+  // background
+  ctx.fillStyle = '#0a0c10';
+  ctx.fillRect(ox, oy, size, size);
+
+  // walls
+  const map = maps[room.id];
+  const grid = parseTiles(map);
+  if (grid) {
+    const tile = (map.tile || 32) * s;
+    for (let y = 0; y < grid.length; y++) {
+      const rowStr = grid[y];
+      for (let x = 0; x < rowStr.length; x++) {
+        const c = rowStr[x];
+        if (c === '1') ctx.fillStyle = '#6b4a2a';       // brick
+        else if (c === '2') ctx.fillStyle = '#7d8695';  // steel
+        else continue;
+        ctx.fillRect(ox + x * tile, oy + y * tile, Math.ceil(tile), Math.ceil(tile));
+      }
+    }
+  }
+
+  // bases
+  for (const b of room.bases || []) {
+    ctx.fillStyle = b.alive ? '#f5b721' : '#552222';
+    const bx = ox + b.x * s, by = oy + b.y * s, r = 5;
+    ctx.beginPath();
+    ctx.moveTo(bx, by - r); ctx.lineTo(bx + r, by); ctx.lineTo(bx, by + r); ctx.lineTo(bx - r, by);
+    ctx.closePath(); ctx.fill();
+  }
+
+  // bullets
+  ctx.fillStyle = '#ffffff';
+  for (const bu of room.bullets || []) {
+    ctx.fillRect(ox + bu.x * s - 1.5, oy + bu.y * s - 1.5, 3, 3);
+  }
+
+  // tanks
+  for (const t of room.tanks || []) {
+    const col = COLORS[t.color] || '#cccccc';
+    const tx = ox + t.x * s, ty = oy + t.y * s;
+    const half = Math.max(3, 13 * s);
+    ctx.globalAlpha = t.alive ? 1 : 0.3;
+    ctx.fillStyle = col;
+    ctx.fillRect(tx - half, ty - half, half * 2, half * 2);
+    // barrel (direction)
+    ctx.strokeStyle = '#0a0c10';
+    ctx.lineWidth = 2;
+    const dv = [[0,-1],[1,0],[0,1],[-1,0]][t.dir] || [0,-1];
+    ctx.beginPath();
+    ctx.moveTo(tx, ty);
+    ctx.lineTo(tx + dv[0] * half * 1.6, ty + dv[1] * half * 1.6);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  // colored frame per facing pair
+  ctx.strokeStyle = room.state === 'playing' ? rc : 'rgba(120,130,150,.35)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(ox + 1.5, oy + 1.5, size - 3, size - 3);
+
+  // header: which two bots are facing off + their score
+  const names = (room.tanks || []).map((t) => shortName(t.name)).join(' vs ');
+  const score = (room.tanks || []).map((t) => t.kills).join(' - ');
+  ctx.fillStyle = 'rgba(0,0,0,.6)';
+  ctx.fillRect(ox + 1.5, oy + 1.5, size - 3, 17);
+  ctx.fillStyle = rc;
+  ctx.font = 'bold 11px monospace';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(`${names}   ${score}`, ox + 6, oy + 10);
+  ctx.textBaseline = 'alphabetic';
+}
+
+requestAnimationFrame(draw);
+window.addEventListener('resize', () => {});
+</script>
+</body>
+</html>

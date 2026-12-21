@@ -1,0 +1,315 @@
+[gd_scene load_steps=14 format=4 uid="uid://ce7i7ahets5aa"]
+
+[ext_resource type="Script" uid="uid://c07vutdc2va3c" path="res://scenes/Game.gd" id="1_game"]
+[ext_resource type="Script" uid="uid://bfnfk7wat1iq1" path="res://scripts/Arena.gd" id="2_arena"]
+[ext_resource type="PackedScene" uid="uid://c221xbu15f6xe" path="res://scenes/Joystick.tscn" id="3_joy"]
+[ext_resource type="TileSet" uid="uid://m388qkv6547o" path="res://theme/bc_tileset.tres" id="4_tileset"]
+[ext_resource type="Script" uid="uid://e6ulx6jfpw4o" path="res://scripts/MapDesignLayer.gd" id="5_mapdesign"]
+[ext_resource type="Texture2D" uid="uid://bubjrulmqvwqy" path="res://assets/Fire.png" id="6_aug50"]
+[ext_resource type="PackedScene" uid="uid://dgd7d5rn047u5" path="res://scenes/Eagle.tscn" id="7_eagle"]
+[ext_resource type="PackedScene" uid="uid://jlekdafbarp2" path="res://scenes/PlayerSpawnPoint.tscn" id="8_spawn"]
+[ext_resource type="Script" uid="uid://dkywcmykpmvg7" path="res://scripts/GameCamera.gd" id="9_cam"]
+
+[sub_resource type="StyleBoxFlat" id="topbar_style"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0, 0, 0, 0.45)
+
+[sub_resource type="StyleBoxFlat" id="fire_normal"]
+bg_color = Color(0.86, 0.3, 0.3, 0.92)
+corner_radius_top_left = 70
+corner_radius_top_right = 70
+corner_radius_bottom_right = 70
+corner_radius_bottom_left = 70
+
+[sub_resource type="StyleBoxFlat" id="fire_pressed"]
+bg_color = Color(0.66, 0.2, 0.2, 1)
+corner_radius_top_left = 70
+corner_radius_top_right = 70
+corner_radius_bottom_right = 70
+corner_radius_bottom_left = 70
+
+[sub_resource type="StyleBoxFlat" id="result_panel"]
+content_margin_left = 28.0
+content_margin_top = 26.0
+content_margin_right = 28.0
+content_margin_bottom = 26.0
+bg_color = Color(0.11, 0.12, 0.16, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.72, 0.12, 0.85)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_game")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.07, 1)
+
+[node name="Arena" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(639, 356)
+script = ExtResource("2_arena")
+
+[node name="Tiles" type="TileMapLayer" parent="Arena"]
+position = Vector2(-129, -90)
+tile_map_data = PackedByteArray("AAD//wkAAgAAAAgAAAD//woAAgAAAAgAAAD//wAAAgAAAAgAAAD//wEAAgAAAAgAAAD//wIAAgAAAAgAAAD//wMAAgAAAAgAAAD//wQAAgAAAAgAAAD//wUAAgAAAAgAAAD//wYAAgAAAAgAAAD//wcAAgAAAAgAAAD//wgAAgAAAAgAAAD//wsAAgAAAAgAAAD//wwAAgAAAAgAAAD//w0AAgAAAAgAAAD//w4AAgAAAAgAAAD//w8AAgAAAAgAAAD//xAAAgAAAAgAAAD//xEAAgAAAAgAAAD//xIAAgAAAAgAAAD//xMAAgAAAAgAAAD//xQAAgAAAAgAAAD//xUAAgAAAAgAAAD//xYAAgAAAAgAAAD//xcAAgAAAAgAAAD//xgAAgAAAAgAAAD//xkAAgAAAAgAAAD//xoAAgAAAAgAAAD//xsAAgAAAAgAAAD/////AgAAAAgAAAD///7/AgAAAAgAAAAAAP7/AgAAAAgAAAABAP7/AgAAAAgAAAACAP7/AgAAAAgAAAADAP7/AgAAAAgAAAAEAP7/AgAAAAgAAAAFAP7/AgAAAAgAAAAGAP7/AgAAAAgAAAAHAP7/AgAAAAgAAAAIAP7/AgAAAAgAAAAJAP7/AgAAAAgAAAAKAP7/AgAAAAgAAAALAP7/AgAAAAgAAAALAP//AgAAAAgAAAAMAP//AgAAAAgAAAANAP//AgAAAAgAAAAOAP//AgAAAAgAAAAOAP7/AgAAAAgAAAAPAP7/AgAAAAgAAAAQAP7/AgAAAAgAAAARAP7/AgAAAAgAAAASAP7/AgAAAAgAAAATAP7/AgAAAAgAAAAUAP7/AgAAAAgAAAAVAP7/AgAAAAgAAAAWAP7/AgAAAAgAAAAXAP7/AgAAAAgAAAAYAP7/AgAAAAgAAAAZAP7/AgAAAAgAAAAaAP7/AgAAAAgAAAAaAP//AgAAAAgAAAAaAAAAAgAAAAgAAAAaAAEAAgAAAAgAAAAaAAIAAgAAAAgAAAAaAAMAAgAAAAgAAAAaAAQAAgAAAAgAAAAaAAUAAgAAAAgAAAAaAAYAAgAAAAgAAAAaAAcAAgAAAAgAAAAaAAgAAgAAAAgAAAAaAAkAAgAAAAgAAAAaAAoAAgAAAAgAAAAaAAsAAgAAAAgAAAAaAAwAAgAAAAgAAAAaAA0AAgAAAAgAAAAaAA4AAgAAAAgAAAAaAA8AAgAAAAgAAAAaABAAAgAAAAgAAAAaABEAAgAAAAgAAAAaABIAAgAAAAgAAAAaABMAAgAAAAgAAAAaABQAAgAAAAgAAAAaABUAAgAAAAgAAAAaABYAAgAAAAgAAAAaABgAAgAAAAgAAAAaABcAAgAAAAgAAAAaABkAAgAAAAgAAAAaABoAAgAAAAgAAAAaABsAAgAAAAgAAAAZABsAAgAAAAgAAAAYABsAAgAAAAgAAAAXABsAAgAAAAgAAAAWABsAAgAAAAgAAAAVABsAAgAAAAgAAAAUABsAAgAAAAgAAAATABsAAgAAAAgAAAASABsAAgAAAAgAAAARABsAAgAAAAgAAAAQABsAAgAAAAgAAAAPABsAAgAAAAgAAAAOABsAAgAAAAgAAAALABsAAgAAAAgAAAAKABsAAgAAAAgAAAAJABsAAgAAAAgAAAAIABsAAgAAAAgAAAAHABsAAgAAAAgAAAAGABsAAgAAAAgAAAAFABsAAgAAAAgAAAAEABsAAgAAAAgAAAADABsAAgAAAAgAAAACABsAAgAAAAgAAAABABsAAgAAAAgAAAAAABsAAgAAAAgAAAAOABoAAgAAAAgAAAANABoAAgAAAAgAAAAMABoAAgAAAAgAAAALABoAAgAAAAgAAAALABkAAgABAAgAAAALABgAAgABAAgAAAALABcAAgABAAgAAAAMABcAAgABAAgAAAANABcAAgABAAgAAAAOABcAAgABAAgAAAAOABgAAgABAAgAAAAOABkAAgABAAgAAAALAAAAAgABAAgAAAALAAEAAgABAAgAAAALAAIAAgABAAgAAAAMAAIAAgABAAgAAAANAAIAAgABAAgAAAAOAAIAAgABAAgAAAAOAAEAAgABAAgAAAAOAAAAAgABAAgAAAALAAMAAgABAAgAAAAKAAMAAgABAAgAAAAMAAMAAgABAAgAAAANAAMAAgABAAgAAAAOAAMAAgABAAgAAAAPAAMAAgABAAgAAAAKAAgAAgABAAgAAAAKAAkAAgABAAgAAAALAAkAAgABAAgAAAALAAgAAgABAAgAAAAOAAgAAgABAAgAAAAOAAkAAgABAAgAAAAPAAkAAgABAAgAAAAPAAgAAgABAAgAAAASAAMAAgABAAgAAAATAAMAAgABAAgAAAATAAQAAgABAAgAAAASAAQAAgABAAgAAAASAAUAAgABAAgAAAATAAUAAgABAAgAAAATAAYAAgABAAgAAAASAAYAAgABAAgAAAAZAAoAAgAAAAgAAAAYAAoAAgAAAAgAAAAYAAkAAgABAAgAAAAZAAkAAgABAAgAAAAAAAoAAgAAAAgAAAABAAoAAgAAAAgAAAAAAAkAAgABAAgAAAABAAkAAgABAAgAAAACAAMAAgABAAgAAAADAAMAAgABAAgAAAACAAQAAgABAAgAAAACAAUAAgABAAgAAAACAAYAAgABAAgAAAADAAYAAgABAAgAAAADAAUAAgABAAgAAAADAAQAAgABAAgAAAAXAAYAAgABAAgAAAAWAAYAAgABAAgAAAAWAAUAAgABAAgAAAAWAAQAAgABAAgAAAAWAAMAAgABAAgAAAAWAAIAAgABAAgAAAAXAAIAAgABAAgAAAAXAAMAAgABAAgAAAAXAAQAAgABAAgAAAAXAAUAAgABAAgAAAATAAIAAgABAAgAAAASAAIAAgABAAgAAAAPAP//AgABAAgAAAAPAAAAAgABAAgAAAAPAAEAAgABAAgAAAAPAAIAAgABAAgAAAAKAP//AgABAAgAAAAKAAAAAgABAAgAAAAKAAEAAgABAAgAAAAKAAIAAgABAAgAAAAKABoAAgABAAgAAAAKABkAAgABAAgAAAAKABgAAgABAAgAAAAKABcAAgABAAgAAAAKABYAAgABAAgAAAALABYAAgABAAgAAAAMABYAAgABAAgAAAANABYAAgABAAgAAAAOABYAAgABAAgAAAAPABYAAgABAAgAAAAPABcAAgABAAgAAAAPABgAAgABAAgAAAAPABkAAgABAAgAAAAPABoAAgABAAgAAAACAAIAAgABAAgAAAADAAIAAgABAAgAAAAGAAIAAgABAAgAAAAGAAMAAgABAAgAAAAGAAQAAgABAAgAAAAGAAUAAgABAAgAAAAGAAYAAgABAAgAAAAHAAYAAgABAAgAAAAHAAUAAgABAAgAAAAHAAQAAgABAAgAAAAHAAMAAgABAAgAAAAHAAIAAgABAAgAAAAEAAkAAgABAAgAAAAEAAoAAgABAAgAAAAFAAoAAgABAAgAAAAFAAkAAgABAAgAAAAAAA8AAgAAAAgAAAABAA8AAgAAAAgAAAAAABAAAgABAAgAAAABABAAAgABAAgAAAAEAA8AAgABAAgAAAAEABAAAgABAAgAAAAFABAAAgABAAgAAAAFAA8AAgABAAgAAAACABMAAgABAAgAAAACABQAAgABAAgAAAACABUAAgABAAgAAAACABYAAgABAAgAAAADABYAAgABAAgAAAADABUAAgABAAgAAAADABQAAgABAAgAAAADABMAAgABAAgAAAACABcAAgABAAgAAAADABcAAgABAAgAAAAGABMAAgABAAgAAAAGABQAAgABAAgAAAAGABUAAgABAAgAAAAGABYAAgABAAgAAAAGABcAAgABAAgAAAAHABcAAgABAAgAAAAHABYAAgABAAgAAAAHABUAAgABAAgAAAAHABQAAgABAAgAAAAHABMAAgABAAgAAAALAAwAAgABAAgAAAAMAAwAAgABAAgAAAANAAwAAgABAAgAAAAOAAwAAgABAAgAAAAOAA0AAgABAAgAAAAOAA4AAgABAAgAAAAOAA8AAgABAAgAAAANAA8AAgABAAgAAAAMAA8AAgABAAgAAAALAA8AAgABAAgAAAALAA4AAgABAAgAAAALAA0AAgABAAgAAAAMAA0AAgABAAgAAAAMAA4AAgABAAgAAAANAA0AAgABAAgAAAANAA4AAgABAAgAAAALABIAAgABAAgAAAAKABIAAgABAAgAAAAKABMAAgABAAgAAAALABMAAgABAAgAAAAOABIAAgABAAgAAAAOABMAAgABAAgAAAAPABMAAgABAAgAAAAPABIAAgABAAgAAAAYAA8AAgAAAAgAAAAZAA8AAgAAAAgAAAAYABAAAgABAAgAAAAZABAAAgABAAgAAAAVAAkAAgABAAgAAAAUAAkAAgABAAgAAAAUAAoAAgABAAgAAAAVAAoAAgABAAgAAAAVAA8AAgABAAgAAAAUAA8AAgABAAgAAAAVABAAAgABAAgAAAAUABAAAgABAAgAAAATABQAAgABAAgAAAATABUAAgABAAgAAAATABYAAgABAAgAAAATABcAAgABAAgAAAASABQAAgABAAgAAAASABUAAgABAAgAAAASABYAAgABAAgAAAASABcAAgABAAgAAAASABMAAgABAAgAAAATABMAAgABAAgAAAAWABMAAgABAAgAAAAWABQAAgABAAgAAAAWABUAAgABAAgAAAAWABYAAgABAAgAAAAWABcAAgABAAgAAAAXABcAAgABAAgAAAAXABYAAgABAAgAAAAXABUAAgABAAgAAAAXABQAAgABAAgAAAAXABMAAgABAAgAAAA=")
+tile_set = ExtResource("4_tileset")
+script = ExtResource("5_mapdesign")
+
+[node name="GameCamera" type="Camera2D" parent="Arena"]
+unique_name_in_owner = true
+position = Vector2(-24, 13)
+zoom = Vector2(2.7, 2.7)
+script = ExtResource("9_cam")
+
+[node name="EagleTop" parent="Arena" instance=ExtResource("7_eagle")]
+position = Vector2(-25, -82)
+
+[node name="EagleBottom" parent="Arena" instance=ExtResource("7_eagle")]
+position = Vector2(-25, 110)
+facing = "down"
+
+[node name="SpawnP1" parent="Arena" instance=ExtResource("8_spawn")]
+position = Vector2(-116, -84)
+
+[node name="SpawnP2" parent="Arena" instance=ExtResource("8_spawn")]
+position = Vector2(67, 114)
+slot = 1
+
+[node name="TopBar" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 60.0
+theme_override_styles/panel = SubResource("topbar_style")
+
+[node name="BackBtn" type="Button" parent="TopBar"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 132.0
+offset_bottom = 52.0
+text = "< Menu"
+
+[node name="StatusLabel" type="Label" parent="TopBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 144.0
+offset_top = 8.0
+offset_right = -84.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 15
+text = "Connecting..."
+vertical_alignment = 1
+
+[node name="SettingsBtn" type="Button" parent="TopBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_top = 9.0
+offset_right = -50.0
+offset_bottom = 53.0
+grow_horizontal = 0
+text = "Options"
+
+[node name="ScorePanel" type="Panel" parent="."]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -210.0
+offset_top = 70.0
+offset_right = -20.0
+offset_bottom = 190.0
+
+[node name="Scoreboard" type="VBoxContainer" parent="ScorePanel"]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = -10.0
+offset_bottom = -8.0
+theme_override_constants/separation = 3
+
+[node name="Overlay" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 340.0
+offset_top = 300.0
+offset_right = 940.0
+offset_bottom = 380.0
+theme_override_colors/font_color = Color(0.96, 0.72, 0.12, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Joystick" parent="." instance=ExtResource("3_joy")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -240.0
+offset_right = 240.0
+offset_bottom = -40.0
+grow_vertical = 0
+
+[node name="FireBtn" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -222.0
+offset_top = -197.0
+offset_right = -88.0
+offset_bottom = -59.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/focus = SubResource("fire_normal")
+theme_override_styles/hover = SubResource("fire_normal")
+theme_override_styles/pressed = SubResource("fire_pressed")
+theme_override_styles/normal = SubResource("fire_normal")
+icon = ExtResource("6_aug50")
+flat = true
+
+[node name="SettingsLayer" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dim" type="ColorRect" parent="SettingsLayer"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.66)
+
+[node name="Panel" type="Panel" parent="SettingsLayer"]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 163.0
+offset_right = 850.0
+offset_bottom = 557.0
+theme_override_styles/panel = SubResource("result_panel")
+
+[node name="Title" type="Label" parent="SettingsLayer/Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 26.0
+offset_right = 392.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.96, 0.72, 0.12, 1)
+theme_override_font_sizes/font_size = 30
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="MuteLabel" type="Label" parent="SettingsLayer/Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 78.0
+offset_right = 320.0
+offset_bottom = 110.0
+text = "Mute"
+vertical_alignment = 1
+
+[node name="MuteToggle" type="CheckButton" parent="SettingsLayer/Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 330.0
+offset_top = 74.0
+offset_right = 392.0
+offset_bottom = 114.0
+
+[node name="SfxLabel" type="Label" parent="SettingsLayer/Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 122.0
+offset_right = 392.0
+offset_bottom = 148.0
+text = "Sound Effects"
+
+[node name="SfxSlider" type="HSlider" parent="SettingsLayer/Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 152.0
+offset_right = 392.0
+offset_bottom = 178.0
+max_value = 1.0
+step = 0.05
+
+[node name="MusicLabel" type="Label" parent="SettingsLayer/Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 190.0
+offset_right = 392.0
+offset_bottom = 216.0
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="SettingsLayer/Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 220.0
+offset_right = 392.0
+offset_bottom = 246.0
+max_value = 1.0
+step = 0.05
+
+[node name="ResumeBtn" type="Button" parent="SettingsLayer/Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 30.0
+offset_top = 262.0
+offset_right = 390.0
+offset_bottom = 310.0
+text = "Resume"
+
+[node name="ToMenuBtn" type="Button" parent="SettingsLayer/Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 30.0
+offset_top = 320.0
+offset_right = 390.0
+offset_bottom = 368.0
+text = "Main Menu"

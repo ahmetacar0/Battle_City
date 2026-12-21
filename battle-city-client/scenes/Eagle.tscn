@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgd7d5rn047u5"]
+
+[ext_resource type="Script" uid="uid://dvxken41vxlcv" path="res://scripts/Eagle.gd" id="1_eagle"]
+[ext_resource type="Texture2D" uid="uid://dbktwr2ukce61" path="res://assets/Eagle2.png" id="2_eagle2"]
+
+[node name="Eagle" type="Node2D"]
+script = ExtResource("1_eagle")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 2
+texture = ExtResource("2_eagle2")

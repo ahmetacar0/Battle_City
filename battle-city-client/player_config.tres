@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PlayerConfig" load_steps=2 format=3 uid="uid://c7ejb3beoliwu"]
+
+[ext_resource type="Script" uid="uid://vtttmqwat3r7" path="res://scripts/PlayerConfig.gd" id="1_cfg"]
+
+[resource]
+script = ExtResource("1_cfg")
+tank_scale = 1.15
+use_polygon = false
+show_name = true
+name_font_size = 11
+hp_pip_color = Color(0.3, 0.85, 0.4, 1)
+speed = 120.0
+fire_cooldown = 0.35
+bullet_speed = 450.0
+max_hp = 3
+bullet_lifetime = 3.0
+respawn_time = 3.0

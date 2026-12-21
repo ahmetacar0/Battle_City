@@ -1,0 +1,28 @@
+{
+  "name": "battle-city-server",
+  "version": "0.1.0",
+  "description": "Server-authoritative backend for the online 2D Battle City game (REST API + realtime game server).",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db:init": "node src/db/init.js",
+    "seed": "node scripts/seed.js",
+    "loadtest": "node scripts/loadtest/botswarm.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^12.11.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^6.10.0",
+    "pg": "^8.13.1",
+    "ws": "^8.18.0"
+  }
+}

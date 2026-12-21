@@ -1,0 +1,147 @@
+[gd_scene load_steps=2 format=3 uid="uid://b5o2jppb64dey"]
+
+[ext_resource type="Script" uid="uid://doyki8yxp1soq" path="res://scenes/Register.gd" id="1_reg"]
+
+[node name="Register" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_reg")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.06, 0.09, 1)
+
+[node name="Card" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 410.0
+offset_top = 130.0
+offset_right = 870.0
+offset_bottom = 590.0
+
+[node name="Title" type="Label" parent="Card"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 436.0
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(0.96, 0.72, 0.12, 1)
+theme_override_font_sizes/font_size = 44
+text = "Sign Up"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UserEdit" type="LineEdit" parent="Card"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 96.0
+offset_right = 436.0
+offset_bottom = 146.0
+theme_override_font_sizes/font_size = 22
+placeholder_text = "Username (3-24, letters/numbers)"
+
+[node name="EmailEdit" type="LineEdit" parent="Card"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 156.0
+offset_right = 436.0
+offset_bottom = 206.0
+theme_override_font_sizes/font_size = 22
+placeholder_text = "Email"
+
+[node name="PassEdit" type="LineEdit" parent="Card"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 216.0
+offset_right = 436.0
+offset_bottom = 266.0
+theme_override_font_sizes/font_size = 22
+placeholder_text = "Password (at least 6 characters)"
+secret = true
+
+[node name="Pass2Edit" type="LineEdit" parent="Card"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 276.0
+offset_right = 436.0
+offset_bottom = 326.0
+theme_override_font_sizes/font_size = 22
+placeholder_text = "Password (again)"
+secret = true
+
+[node name="RegisterBtn" type="Button" parent="Card"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 338.0
+offset_right = 436.0
+offset_bottom = 392.0
+text = "Create Account"
+
+[node name="Status" type="Label" parent="Card"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 24.0
+offset_top = 398.0
+offset_right = 436.0
+offset_bottom = 426.0
+theme_override_colors/font_color = Color(0.86, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CodeEdit" type="LineEdit" parent="Card"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 24.0
+offset_top = 156.0
+offset_right = 436.0
+offset_bottom = 216.0
+theme_override_font_sizes/font_size = 28
+placeholder_text = "6 digit code"
+alignment = 1
+max_length = 6
+
+[node name="VerifyBtn" type="Button" parent="Card"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 24.0
+offset_top = 232.0
+offset_right = 436.0
+offset_bottom = 286.0
+text = "Verification"
+
+[node name="ResendBtn" type="Button" parent="Card"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 24.0
+offset_top = 296.0
+offset_right = 436.0
+offset_bottom = 340.0
+text = "Resend the code"
+
+[node name="BackBtn" type="Button" parent="Card"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 402.0
+offset_right = 436.0
+offset_bottom = 452.0
+text = "Already have an account? Sign in"

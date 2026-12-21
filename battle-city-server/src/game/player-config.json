@@ -1,0 +1,8 @@
+{
+  "bulletLifetime": 3.0,
+  "bulletSpeed": 450.0,
+  "fireCooldown": 0.35,
+  "maxHp": 3,
+  "respawnTime": 3.0,
+  "speed": 120.0
+}

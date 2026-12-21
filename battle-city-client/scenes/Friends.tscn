@@ -1,0 +1,115 @@
+[gd_scene load_steps=2 format=3 uid="uid://bysu13n8axenc"]
+
+[ext_resource type="Script" uid="uid://dgcwnmtxnss2e" path="res://scenes/Friends.gd" id="1_friends"]
+
+[node name="Friends" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_friends")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.06, 0.06, 0.09, 1)
+
+[node name="BackBtn" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 50.0
+offset_top = 30.0
+offset_right = 170.0
+offset_bottom = 76.0
+text = "< Back"
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 30.0
+offset_right = 800.0
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(0.96, 0.72, 0.12, 1)
+theme_override_font_sizes/font_size = 34
+text = "Friends"
+vertical_alignment = 1
+
+[node name="AddTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 120.0
+offset_right = 620.0
+offset_bottom = 148.0
+theme_override_colors/font_color = Color(0.62, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 16
+text = "Add Friend"
+
+[node name="AddEdit" type="LineEdit" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 180.0
+offset_top = 156.0
+offset_right = 470.0
+offset_bottom = 204.0
+placeholder_text = "Username"
+
+[node name="AddBtn" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 478.0
+offset_top = 156.0
+offset_right = 620.0
+offset_bottom = 204.0
+text = "Send Request"
+
+[node name="ReqTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 220.0
+offset_right = 620.0
+offset_bottom = 248.0
+theme_override_colors/font_color = Color(0.96, 0.72, 0.12, 1)
+theme_override_font_sizes/font_size = 18
+text = "Incoming Requests"
+
+[node name="ReqScroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 256.0
+offset_right = 620.0
+offset_bottom = 580.0
+horizontal_scroll_mode = 0
+
+[node name="RequestsBox" type="VBoxContainer" parent="ReqScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="FriendsTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 120.0
+offset_right = 1100.0
+offset_bottom = 148.0
+theme_override_colors/font_color = Color(0.96, 0.72, 0.12, 1)
+theme_override_font_sizes/font_size = 18
+text = "My Friends"
+
+[node name="FriendsScroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 156.0
+offset_right = 1100.0
+offset_bottom = 580.0
+horizontal_scroll_mode = 0
+
+[node name="FriendsBox" type="VBoxContainer" parent="FriendsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8

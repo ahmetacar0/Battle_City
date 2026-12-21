@@ -1,0 +1,175 @@
+[gd_scene load_steps=4 format=3 uid="uid://df4jtys4s0j77"]
+
+[ext_resource type="Script" uid="uid://e4gllqaxpuyi" path="res://scenes/Game_Over.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="bg_style"]
+bg_color = Color(0.05, 0.05, 0.07, 1)
+
+[sub_resource type="StyleBoxFlat" id="panel_style"]
+content_margin_left = 28.0
+content_margin_top = 26.0
+content_margin_right = 28.0
+content_margin_bottom = 26.0
+bg_color = Color(0.11, 0.12, 0.16, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.72, 0.12, 0.85)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="Game_Over" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="BG" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("bg_style")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 150.0
+offset_right = 850.0
+offset_bottom = 570.0
+theme_override_styles/panel = SubResource("panel_style")
+
+[node name="Title" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 26.0
+offset_right = 392.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.9, 0.28, 0.28, 1)
+theme_override_font_sizes/font_size = 48
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="ResultInfo" type="Label" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 92.0
+offset_right = 392.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0.82, 0.84, 0.9, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="MenuBtn" type="Button" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 30.0
+offset_top = 140.0
+offset_right = 390.0
+offset_bottom = 188.0
+text = "Main Menu"
+
+[node name="RematchBtn" type="Button" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 30.0
+offset_top = 200.0
+offset_right = 390.0
+offset_bottom = 248.0
+text = "Rematch"
+
+[node name="FindBtn" type="Button" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 30.0
+offset_top = 260.0
+offset_right = 390.0
+offset_bottom = 308.0
+text = "Find New Match"
+
+[node name="QuitBtn" type="Button" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 30.0
+offset_top = 320.0
+offset_right = 390.0
+offset_bottom = 368.0
+text = "Quit"
+
+[node name="RematchStatus" type="Label" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 376.0
+offset_right = 392.0
+offset_bottom = 404.0
+theme_override_colors/font_color = Color(0.97, 0.74, 0.16, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="RematchOfferLayer" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="RematchOfferLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="OfferPanel" type="Panel" parent="RematchOfferLayer"]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 272.0
+offset_right = 830.0
+offset_bottom = 448.0
+theme_override_styles/panel = SubResource("panel_style")
+
+[node name="OfferText" type="Label" parent="RematchOfferLayer/OfferPanel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 26.0
+offset_right = 352.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.96, 0.72, 0.12, 1)
+theme_override_font_sizes/font_size = 22
+text = "Opponent wants a rematch"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="AcceptBtn" type="Button" parent="RematchOfferLayer/OfferPanel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 104.0
+offset_right = 186.0
+offset_bottom = 152.0
+text = "Accept"
+
+[node name="DeclineBtn" type="Button" parent="RematchOfferLayer/OfferPanel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 194.0
+offset_top = 104.0
+offset_right = 352.0
+offset_bottom = 152.0
+text = "Decline"

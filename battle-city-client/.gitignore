@@ -1,0 +1,8 @@
+# Godot 4 imported cache
+.godot/
+# Export outputs
+build/
+*.apk
+*.aab
+export.cfg
+.DS_Store

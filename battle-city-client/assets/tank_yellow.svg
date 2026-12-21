@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <g>
+    <rect x="6" y="10" width="12" height="44" rx="3" fill="#232323"/>
+    <rect x="46" y="10" width="12" height="44" rx="3" fill="#232323"/>
+    <g fill="#3a3a3a">
+      <rect x="7" y="13" width="10" height="4"/>
+      <rect x="7" y="21" width="10" height="4"/>
+      <rect x="7" y="29" width="10" height="4"/>
+      <rect x="7" y="37" width="10" height="4"/>
+      <rect x="7" y="45" width="10" height="4"/>
+      <rect x="47" y="13" width="10" height="4"/>
+      <rect x="47" y="21" width="10" height="4"/>
+      <rect x="47" y="29" width="10" height="4"/>
+      <rect x="47" y="37" width="10" height="4"/>
+      <rect x="47" y="45" width="10" height="4"/>
+    </g>
+    <rect x="16" y="16" width="32" height="34" rx="6" fill="#f2cc33"/>
+    <rect x="16" y="16" width="32" height="34" rx="6" fill="none" stroke="#c99f14" stroke-width="2"/>
+    <rect x="28" y="3" width="8" height="30" rx="2" fill="#2b2b2b"/>
+    <circle cx="32" cy="34" r="10" fill="#c99f14"/>
+    <circle cx="32" cy="34" r="4" fill="#8a6c0a"/>
+  </g>
+</svg>
